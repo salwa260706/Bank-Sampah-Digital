@@ -170,7 +170,12 @@ tbody tr:hover { background:#fbfdfc; }
 .login-form h2 { font-size:25px; }
 .login-form > p { margin:8px 0 25px;color:var(--muted);font-size:12px;line-height:1.6; }
 .login-form .field { margin:14px 0; }
-.login-form .btn { width:100%;min-height:43px;margin-top:7px; }
+.login-form .btn { width:100%;min-height:44px;margin-top:7px; }
+.auth-switch,.auth-method { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#f9fafb; }
+.auth-switch { margin:0 0 17px; }
+.auth-switch button,.auth-method button { min-height:44px;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:#4b5563;font-size:13px;font-weight:600; }
+.auth-switch button.active,.auth-method button.active { background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.12); }
+.auth-help { margin-top:20px!important;font-size:10px!important; }
 .member-hero { padding:25px;border-radius:13px;background:linear-gradient(120deg,#1b4332,#0f766e);color:white; }
 .member-hero .eyebrow { color:#c6e7d4;font-size:11px; }
 .member-hero .balance { margin:12px 0 5px;font:700 30px "Plus Jakarta Sans",sans-serif; }

@@ -28,6 +28,7 @@
     role: '', user: null, token: '', route: location.hash.slice(1) || 'dashboard',
     data: {}, page: 1, pageSize: 8, query: '', period: '7months', loadSequence: 0, scanUsed: false, scanConfirmed: false,
     scanData: null, coordinates: null, demoData: null, busy: false, cacheStale: false, cacheRefreshError: '',
+    authMode: 'login', registrationMethod: 'email',
     depositKey: '', withdrawalKey: '', photoFile: null, reviewTarget: null
   };
   const routes = {
@@ -457,7 +458,18 @@
     const demoControl = state.demo ? '<div class="notice" style="margin:15px 0">Mode demo aktif. Pilih peran untuk masuk dengan data fiktif. Jangan gunakan data asli.</div><div class="field"><label for="demo-role">Masuk sebagai</label><select class="select" name="role" id="demo-role"><option value="admin">Administrator</option><option value="staff">Petugas</option><option value="member">Nasabah</option></select></div>' :
       '<div class="field"><label for="login-id">Nomor telepon / nomor anggota</label><input class="input" id="login-id" name="identifier" autocomplete="username" required placeholder="Masukkan telepon atau nomor anggota"></div><div class="field"><label for="login-pin">PIN</label><input class="input" id="login-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Masukkan PIN"></div>';
     const configAlert = !state.demo && !window.BankSampahAPI.isConfigured() ? '<div class="notice warning">Koneksi backend belum disetel. Aplikasi tidak menyediakan akun demo atau akses produksi tanpa server. Konfigurasikan GAS_URL sebelum login.</div>' : '';
-    return '<div class="login-screen"><section class="login-visual"><div class="login-visual-inner"><div class="login-illustration">♻</div><h1>Lingkungan bersih,<br>tabungan tumbuh.</h1><p>Kelola setoran sampah, pantau saldo, dan jadikan langkah kecil berdampak besar bagi lingkungan.</p></div></section><section class="login-panel"><form id="login-form" class="login-form"><div class="brand"><span class="brand-logo">♻</span><span><b>Bank Sampah Digital</b><small>Platform pengelolaan komunitas</small></span></div><h2>Selamat datang</h2><p>Masuk untuk mengakses layanan bank sampah komunitas Anda.</p>' + configAlert + (error ? '<div class="notice error">' + esc(error) + '</div>' : '') + demoControl + '<div id="login-error"></div><button class="btn" type="submit" ' + (!state.demo && !window.BankSampahAPI.isConfigured() ? 'disabled' : '') + '>Masuk ke aplikasi <span>→</span></button><p class="muted" style="margin-top:20px;font-size:10px">Akses dan peran diverifikasi oleh server. Jika lupa akses, hubungi pengelola.</p></form></section></div>';
+    const registering = state.authMode === 'register' && !state.demo;
+    const authSwitcher = !state.demo ? '<div class="auth-switch" role="group" aria-label="Pilih masuk atau daftar"><button type="button" data-auth-mode="login" aria-pressed="' + (!registering) + '" class="' + (!registering ? 'active' : '') + '">Masuk</button><button type="button" data-auth-mode="register" aria-pressed="' + registering + '" class="' + (registering ? 'active' : '') + '">Daftar</button></div>' : '';
+    const registrationMethod = '<div class="field"><span class="field-label">Daftar menggunakan</span><div class="auth-method" role="group" aria-label="Pilih email atau nomor telepon"><button type="button" data-registration-method="email" aria-pressed="' + (state.registrationMethod === 'email') + '" class="' + (state.registrationMethod === 'email' ? 'active' : '') + '">Email</button><button type="button" data-registration-method="phone" aria-pressed="' + (state.registrationMethod === 'phone') + '" class="' + (state.registrationMethod === 'phone' ? 'active' : '') + '">Nomor telepon</button></div></div>';
+    const registrationFields = '<div class="field"><label for="register-name">Nama lengkap</label><input class="input" id="register-name" name="name" autocomplete="name" maxlength="120" required placeholder="Masukkan nama lengkap"></div>' +
+      registrationMethod +
+      '<div class="field"><label for="register-identifier">' + (state.registrationMethod === 'email' ? 'Alamat email' : 'Nomor telepon') + '</label><input class="input" id="register-identifier" name="identifier" type="' + (state.registrationMethod === 'email' ? 'email' : 'tel') + '" autocomplete="' + (state.registrationMethod === 'email' ? 'email' : 'tel') + '" maxlength="' + (state.registrationMethod === 'email' ? '254' : '20') + '" required placeholder="' + (state.registrationMethod === 'email' ? 'nama@email.com' : 'Contoh: 081234567890') + '"></div>' +
+      '<div class="field"><label for="register-pin">Buat PIN (6–12 angka)</label><input class="input" id="register-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="new-password" required placeholder="Buat PIN Anda"></div>' +
+      '<div class="field"><label for="register-pin-confirm">Ulangi PIN</label><input class="input" id="register-pin-confirm" name="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="new-password" required placeholder="Masukkan kembali PIN"></div>' +
+      '<div class="notice">Akun langsung aktif setelah didaftarkan. Email atau nomor telepon belum diverifikasi.</div>';
+    const loginFields = state.demo ? demoControl :
+      '<div class="field"><label for="login-id">Email, nomor telepon, atau nomor anggota</label><input class="input" id="login-id" name="identifier" autocomplete="username" required placeholder="Masukkan email / telepon / nomor anggota"></div><div class="field"><label for="login-pin">PIN</label><input class="input" id="login-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Masukkan PIN"></div>';
+    return '<div class="login-screen"><section class="login-visual"><div class="login-visual-inner"><div class="login-illustration">♻</div><h1>Lingkungan bersih,<br>tabungan tumbuh.</h1><p>Kelola setoran sampah, pantau saldo, dan jadikan langkah kecil berdampak besar bagi lingkungan.</p></div></section><section class="login-panel"><form id="login-form" class="login-form"><div class="brand"><span class="brand-logo">♻</span><span><b>Bank Sampah Digital</b><small>Platform pengelolaan komunitas</small></span></div><h2>' + (registering ? 'Buat akun nasabah' : 'Selamat datang') + '</h2><p>' + (registering ? 'Daftar untuk mulai menggunakan layanan bank sampah komunitas Anda.' : 'Masuk untuk mengakses layanan bank sampah komunitas Anda.') + '</p>' + authSwitcher + configAlert + (error ? '<div class="notice error">' + esc(error) + '</div>' : '') + (registering ? registrationFields : loginFields) + '<div id="login-error" aria-live="polite"></div><button class="btn" type="submit" ' + (!state.demo && !window.BankSampahAPI.isConfigured() ? 'disabled' : '') + '>' + (registering ? 'Daftar dan masuk' : 'Masuk ke aplikasi') + ' <span>→</span></button>' + (!registering && !state.demo ? '<p class="muted auth-help">Akses dan peran diverifikasi oleh server. Jika lupa akses, hubungi pengelola.</p>' : '') + '</form></section></div>';
   }
   function setoranPage() {
     const memberOptions = members().map(item => '<option value="' + esc(memberId(item)) + '">' + esc(memberName(item)) + ' — ' + esc(item.memberNo || item.nomorAnggota || '') + '</option>').join('');
@@ -770,14 +782,31 @@
   function bindLogin() {
     const form = $('#login-form');
     if (!form) return;
+    $$('[data-auth-mode]', form).forEach(button => button.addEventListener('click', () => {
+      state.authMode = button.dataset.authMode;
+      renderLogin();
+    }));
+    $$('[data-registration-method]', form).forEach(button => button.addEventListener('click', () => {
+      state.registrationMethod = button.dataset.registrationMethod;
+      renderLogin();
+    }));
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const button = $('button[type="submit"]', form);
-      setBusy(button, true, 'Memeriksa akses…');
-      const data = state.demo ? { role: $('#demo-role').value } : { identifier: form.elements.identifier.value.trim(), pin: form.elements.pin.value };
+      const registering = state.authMode === 'register' && !state.demo;
+      setBusy(button, true, registering ? 'Membuat akun…' : 'Memeriksa akses…');
+      const data = state.demo ? { role: $('#demo-role').value } : registering ? {
+        name: form.elements.name.value.trim(),
+        method: state.registrationMethod,
+        identifier: form.elements.identifier.value.trim(),
+        pin: form.elements.pin.value
+      } : { identifier: form.elements.identifier.value.trim(), pin: form.elements.pin.value };
       try {
         if (!state.demo && !window.BankSampahAPI.isConfigured()) throw new Error('Backend belum dikonfigurasi.');
-        const result = await api(ACTION.login, data);
+        if (registering && form.elements.pin.value !== form.elements.pinConfirm.value) {
+          throw new Error('PIN dan konfirmasi PIN tidak sama.');
+        }
+        const result = await api(registering ? ACTION.register : ACTION.login, data);
         const payload = responseData(result);
         if (!payload || !payload.token || !payload.user) throw new Error('Respons login tidak memuat token dan profil pengguna yang valid.');
         const account = payload.user;

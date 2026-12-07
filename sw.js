@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bank-sampah-shell-v1';
+const CACHE_NAME = 'bank-sampah-shell-v2';
 const SHELL = [
   './',
   './index.html',

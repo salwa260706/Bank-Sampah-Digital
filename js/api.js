@@ -1,6 +1,7 @@
 (function () {
   const ACTIONS = Object.freeze({
     login: 'auth.login',
+    register: 'auth.register',
     authMe: 'auth.me',
     logout: 'auth.logout',
     dashboardSummary: 'dashboard.summary',
@@ -44,7 +45,7 @@
   let cacheGeneration = 0;
   const MUTATIONS = new Set([
     ACTIONS.depositsCreate, ACTIONS.depositsReview, ACTIONS.scanConfirm, ACTIONS.withdrawalCreate, ACTIONS.withdrawalsReview,
-    ACTIONS.membersCreate, ACTIONS.membersUpdate, ACTIONS.usersCreate, ACTIONS.usersUpdate,
+    ACTIONS.membersCreate, ACTIONS.membersUpdate, ACTIONS.usersCreate, ACTIONS.usersUpdate, ACTIONS.register,
     ACTIONS.categoriesCreate, ACTIONS.categoriesUpdate, ACTIONS.pricesCreate, ACTIONS.notificationsSettings,
     ACTIONS.crmContactsCreate, ACTIONS.crmContactsUpdate, ACTIONS.crmInteractionsCreate, ACTIONS.crmCampaignQueue
   ]);
